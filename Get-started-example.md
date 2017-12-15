@@ -107,7 +107,7 @@ If you set up the project as described in this webpage, you should have an execu
 ``` shellscript
  >$ area_opening simple_filtering_ex/xsb_mmorph43348_001.png out.png
 ```
-And the program should have created a file called out.png. In our development, we use the program described here with the following input image:
-![Filtered image](https://github.com/dennisjosesilva/pomar/wiki/img/xsb_mmorph43348_001.png)
-It results the following output image:
-![Filtered image](https://github.com/dennisjosesilva/pomar/wiki/img/out.png)
+And the program should have created a file called out.png. In our development, we use the program described using the image in the left as the input image and it results the image in the right as output:
+
+<img src="https://github.com/dennisjosesilva/pomar/wiki/img/xsb_mmorph43348_001.png" width="320">
+<img src="https://github.com/dennisjosesilva/pomar/wiki/img/out.png" width="320">
