@@ -103,8 +103,8 @@ you can also include '-O3' to an optimised building but with a larger time of co
 
 Step 4 - Running
 -----------------
-If you set up the project as described in this webpage, you should have a executable file in your 'simple-area-opening' directory as well as the image download from the adessowiki webpage. Then, you have to pass the file path from the input image and output image. Using terminal, you can run:
+If you set up the project as described in this webpage, you should have an executable file in your 'simple-area-opening' directory as well as the image download from the adessowiki webpage. Then, you have to pass the file path from the input image and output image. Using terminal, you can run:
 ``` shellscript
  >$ area_opening simple_filtering_ex/xsb_mmorph43348_001.png out.png
 ```
-And the program should have create a file called out.png. We tested this application for the following input image
+And the program should have created a file called out.png.
