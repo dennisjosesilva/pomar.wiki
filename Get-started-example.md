@@ -50,14 +50,14 @@ The code above includes the definitions for the pre-coded adjacency relation for
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #include <stb_image_write.h>
 ```
-We start the implementation by reading the image from the disk. Since you may choose whatever image you like, we read the file path from the command line argument, the next code goes exactly in the beginning of the main function:
+We start the implementation by reading the image from the disk. Since you may choose whatever image you like, we read the file path from the command line argument, the next code goes exactly at the beginning of the main function:
 
 ```c++
   int width, height, nchannels;
   unsigned char *data = stbi_load(argv[1], &width, &height,
       &nchannels, 1);
 ```
-In this code snippet, we declare the variable which is going to hold the values of the image width, height and number od channels. Then by using 'stb_load' function, we read an image from the disk. The argv[1] indicates the filepath, and the final argument (1) indicates that we want the image with just one channel. The next step will be the component tree construction itself.
+In this code snippet, we declare the variable which is going to hold the values of the image width, height and number of channels. Then by using 'stb_load' function, we read an image from the disk. The argv[1] indicates the file path, and the final argument (1) indicates that we want the image with just one channel. The next step will be the component tree construction itself.
 
 ```c++
   std::vector<unsigned char> f(data, data + (width*height));
@@ -96,7 +96,7 @@ Step 3 - Building
 ------------------
 We have to indicates include directory and lib directory to the compiler, then it can find the linkage dependencies. We also need to tell the compiler to use c++ 11 standard and to link the libpomar into the executable file. For example, in g++ we can run:
 
-``` shellscript
+``` shell script
  >$ g++ -std=c++ area_opening.cpp -oarea_opening -L./lib -I./include -lpomar
 ```
 you can also include '-O3' to an optimised building but with a larger time of compilation.
@@ -104,10 +104,10 @@ you can also include '-O3' to an optimised building but with a larger time of co
 Step 4 - Running
 -----------------
 If you set up the project as described in this webpage, you should have an executable file in your 'simple-area-opening' directory as well as the image download from the adessowiki webpage. Then, you have to pass the file path from the input image and output image. Using terminal, you can run:
-``` shellscript
+``` shell script
  >$ area_opening simple_filtering_ex/xsb_mmorph43348_001.png out.png
 ```
-And the program should have created a file called out.png. In our development, we use the program described using the image in the left as the input image and it results the image in the right as output:
+And the program should have created a file called out.png. In our development, we use the program described using the image at the left side as the input image and it results in the image at the right as output:
 
 <img src="https://github.com/dennisjosesilva/pomar/wiki/img/xsb_mmorph43348_001.png" width="320">
 <img src="https://github.com/dennisjosesilva/pomar/wiki/img/out.png" width="320">
