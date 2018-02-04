@@ -90,20 +90,20 @@ The area calculated is used as the criterion of the pruning algorithm. We select
   std::cout << "DONE." << '\n';
 ```
 
-The last lines of code just convert the tree into its array representation, write an image in the location indicate by argv[2] using just one channel, free the memory hold by the image and print "DONE" in the screen.
+The last lines of code just convert the tree into its array representation, write an image in the location indicated by argv[2] using just one channel, free the memory hold by the image and print "DONE" in the screen.
 
 Step 3 - Building
 ------------------
-We have to indicates include directory and lib directory to the compiler, then it can find the linkage dependencies. We also need to tell the compiler to use c++ 11 standard and to link the libpomar into the executable file. For example, in g++ we can run:
+We have to indicate include directory and lib directory to the compiler, then it can find the linkage dependencies. We also need to tell the compiler to use c++ 11 standard and to link the libpomar into the executable file. For example, in g++ we can run:
 
 ``` shell script
- >$ g++ -std=c++ area_opening.cpp -oarea_opening -L./lib -I./include -lpomar
+ >$ g++ -std=c++11 area_opening.cpp -oarea_opening -L./lib -I./include -lpomar
 ```
 you can also include '-O3' to an optimised building but with a larger time of compilation.
 
 Step 4 - Running
 -----------------
-If you set up the project as described in this webpage, you should have an executable file in your 'simple-area-opening' directory as well as the image download from the adessowiki webpage. Then, you have to pass the file path from the input image and output image. Using terminal, you can run:
+If you set up the project as described in this webpage, you should have an executable file in your 'simple-area-opening' directory as well as the image downloaded from the adessowiki webpage. Then, you have to pass the file path from the input image and output image. Using terminal, you can run:
 ``` shell script
  >$ area_opening simple_filtering_ex/xsb_mmorph43348_001.png out.png
 ```
