@@ -8,16 +8,16 @@ Step 0 - project set up
 By using Pomar, the final application can be implemented in a few lines of code. We first set up the project by following the steps below:
 
 1. create a directory 'simple-area-opening' e enter on it.
-2. inside 'simple-area-opening' create the directories 'lib', 'include'.
+2. inside 'simple-area-opening', create the directories 'lib', 'include'.
 3. download the Pomar library and build it.
 4. move the 'libpomar.a' file into the 'lib' which you just created.
 5. move the entire directory 'pomar/include/pomar' into the include directory you created.
 6. download the apple image from the adessowiki webpage (http://adessowiki.fee.unicamp.br/media/_xsb/iamxt/simple_filtering_ex/xsb_mmorph43348_001.png) into your 'simple-area-opening'.
-7. The Pomar library is just a morphological tree framework, therefore, it does not have image input and output functions. In order to read and write images in this example, we are going to use the stbs' library. Since they are header-only libraries we will just add them to our include directory. First, we make a directory called 'stb' inside the include directory.
+7. The Pomar library is just a morphological tree framework, therefore, it does not have image input and output functions. In order to read and write images in this example, we are going to use the stbs' libraries. Since they are header-only libraries we will just add them to our include directory. First, we make a directory called 'stb' inside the include directory.
 8. Then we download the image reader from stb (https://github.com/nothings/stb/blob/master/stb_image.h) and the image writer (https://github.com/nothings/stb/blob/master/stb_image_write.h) into the 'stb' directory.
 7. create area_opening.cpp file to hold your application code.
 
-In the end, you filesystem should have something similar to:
+In the end, your filesystem should have something similar to:
 
 simple-area-opening  
 -- include  
@@ -25,7 +25,7 @@ simple-area-opening
 ------ stb_image.h  
 ------ stb_image_write.h  
 ---- pomar  
------- all subdirectory of Pomar library  
+------ all include subdirectories of Pomar library  
 -- lib  
 ---- libpomar (.a,.lib)  
 -- area_opening.cpp  
@@ -60,28 +60,30 @@ We start the implementation by reading the image from the disk. Since you may ch
 In this code snippet, we declare the variable which is going to hold the values of the image width, height and number of channels. Then by using 'stb_load' function, we read an image from the disk. The argv[1] indicates the file path, and the final argument (1) indicates that we want the image with just one channel. The next step will be the component tree construction itself.
 
 ```c++
-  std::vector<unsigned char> f(data, data + (width*height));
-  pomar::CTBuilder builder;
-  std::unique_ptr<pomar::Adjacency> adj = pomar::AdjacencyByTranslating2D::createAdjacency8(width, height);
-  auto tree = builder.build(f, std::move(adj), pomar::CTBuilder::TreeType::MinTree);
+   std::vector<unsigned char> f(data, data + (width*height));
+   std::shared_ptr<pomar::CTMeta> meta = std::make_shared<pomar::CTMetaImage2D>(width, height, nchannels);
+   pomar::CTBuilder builder;
+   std::unique_ptr<pomar::Adjacency> adj = pomar::AdjacencyByTranslating2D::createAdjacency8(width, height);
+   auto tree = builder.build(meta, f, std::move(adj), pomar::CTBuilder::TreeType::MinTree);
 ```
 
-In this snippet, we encapsulate the read image into a vector and create an 8-connected adjacency relation. Then, we use the component tree builder to build a min-tree, using the read image and the adjacency relation created. Following the application development, we calculate the area for each component tree node in the snippet below:
+In this snippet, we encapsulate the read image into a vector, create an 8-connected adjacency relation, and set up the component tree metadata (which corresponds to image width, height and channel number for a 2D image). Then, we use the component tree builder to build a min-tree, using the read image and the adjacency relation created. Following the application development, we calculate the area for each component tree node in the snippet below:
 
 ```c++ 
+  std::vector<int> area(tree.numberOfNodes());
   tree.transverse([&area](const pomar::UCCTNode& node) {
     area[node.id()] += node.elementIndices().size();
     if (node.parent() != -1)
       area[node.parent()] += area[node.id()];
   });
 ```
-We calculated the area for each tree node by transversing the tree and counting the number of pixels for each node. It implemented an incremental algorithm by reusing the area computed in a child node in its parent node. The transverse method visits each node applying the lambda function in the parameter. It guarantees that all children nodes are visited before it visits the parent node. It implies that when the algorithm accumulates the area in its parent node, the node area is already computed. Now we just call the pruning method passing a criterion:
+We calculated the area for each tree node by transversing the tree and counting the number of pixels for each node. It implemented an incremental algorithm by reusing the area computed in a child node in its parent node. The transverse method visits each node applying the lambda function in the parameter. It guarantees that all child nodes are visited before it visits the parent node. It implies that when the algorithm accumulates the area in its parent node, the node area is already computed. Now we just call the pruning method passing a criterion:
 ```c++
 tree.prune([&area](const pomar::UCCTNode &node) {
     return area[node.id()] < 50;
 });
 ```
-The area calculated is used as the criterion of the pruning algorithm. We select all nodes with an area below 50 to be removed from the tree. The pruning method receives a lambda function which should return true for all nodes that should be removed. This method considers that the criterion function is increasing, that is, if a node is selected all its descendant nodes are also selected. If the criterion is not increasing the result cannot be predicted. The pixels from the removed nodes go up until its closer kept ancestral node. The next step consists of converting the tree to its array representation and writing the resulting image in the disk.
+The area calculated is used as the criterion of the pruning algorithm. We select all nodes with an area below 50 to be removed from the tree. The pruning method receives a lambda function which should return true for all nodes that should be removed. This method considers that the criterion function is increasing, that is, if a node is selected, all its descendant nodes are also selected. If the criterion is not increasing the result cannot be predicted. The pixels from the removed nodes go up until its closer kept ancestral node. The next step consists of converting the tree to its array representation and writing the resulting image in the disk.
 
 ```c++
   auto output = tree.convertToVector();
@@ -90,7 +92,7 @@ The area calculated is used as the criterion of the pruning algorithm. We select
   std::cout << "DONE." << '\n';
 ```
 
-The last lines of code just convert the tree into its array representation, write an image in the location indicated by argv[2] using just one channel, free the memory hold by the image and print "DONE" in the screen.
+The last lines of code just convert the tree into its array representation, write an image in the location indicated by argv[2] using just one channel, free the memory held by the image and print "DONE" in the screen.
 
 Step 3 - Building
 ------------------
@@ -111,3 +113,5 @@ And the program should have created a file called out.png. In our development, w
 
 <img src="https://github.com/dennisjosesilva/pomar/wiki/img/xsb_mmorph43348_001.png" width="320">
 <img src="https://github.com/dennisjosesilva/pomar/wiki/img/out.png" width="320">
+
+The whole code can be found in the following [https://gist.github.com/dennisjosesilva/e92ed5701f893255cfd700142e203291](gist).
