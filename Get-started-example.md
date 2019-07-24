@@ -114,4 +114,4 @@ And the program should have created a file called out.png. In our development, w
 <img src="https://github.com/dennisjosesilva/pomar/wiki/img/xsb_mmorph43348_001.png" width="320">
 <img src="https://github.com/dennisjosesilva/pomar/wiki/img/out.png" width="320">
 
-The whole code can be found in the following [https://gist.github.com/dennisjosesilva/e92ed5701f893255cfd700142e203291](gist).
+The whole code can be found in the following [gist](https://gist.github.com/dennisjosesilva/e92ed5701f893255cfd700142e203291).
